@@ -37,6 +37,7 @@ jobs:
         run: |
           git clone --depth 1 --branch "$OPENWRT_REF" https://github.com/openwrt/openwrt.git openwrt
           cp mt7621_d-team_newifi-d2.dts openwrt/target/linux/ramips/dts/mt7621_d-team_newifi-d2.dts
+          printf '\nDEFAULT_PACKAGES += luci\n' >> openwrt/target/linux/ramips/mt7621/target.mk
           cp diffconfig openwrt/.config
           sed -i 's/git.openwrt.org\/feed/github.com\/openwrt/' openwrt/feeds.conf.default
           sed -i 's/git.openwrt.org\/project/github.com\/openwrt/' openwrt/feeds.conf.default
